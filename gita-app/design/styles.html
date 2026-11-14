@@ -1,0 +1,214 @@
+<title>Gita App Looks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lora:wght@500;600&family=Martel:wght@600&family=Mukta:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&family=Nunito:wght@600;800&family=Poppins:wght@400;600&family=Source+Sans+3:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+/* Layout: a short intro, a Day/Night/Auto switch, then three phone mockups side by side, each with its style notes underneath. */
+:root{
+  --bg:#F6F2EC; --fg:#2A2521; --muted:#6E655C; --line:#E2D9CD; --chip:#FFFFFF; --accent:#B8641E;
+  --f-ui:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15130F; --fg:#EFE7DC; --muted:#A69B8D; --line:#332D26; --chip:#1F1B16; --accent:#E39A55; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15130F; --fg:#EFE7DC; --muted:#A69B8D; --line:#332D26; --chip:#1F1B16; --accent:#E39A55; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;margin:0 0 8px;text-wrap:balance;font-weight:600}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:24px 0 28px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--chip);padding:3px}
+.seg button{font:inherit;font-size:.95rem;border:0;background:transparent;color:var(--fg);padding:6px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 28px;justify-items:center}
+.col{width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tag{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tag h2{margin:0;font-size:1.25rem;font-weight:600}
+.tag span{color:var(--muted);font-size:.9rem}
+.notes{display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+.notes p{margin:0;color:var(--muted)}
+.notes dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.notes dt{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.notes dd{margin:0}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:block}
+.rec{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 10px;align-self:flex-start}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;max-width:70ch}
+
+/* ---------- phone ---------- */
+.phone{width:300px;max-width:100%;border-radius:36px;padding:10px;background:#111;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.scr{border-radius:28px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-ui);display:flex;flex-direction:column;height:620px;transition:background .4s,color .4s}
+.sb{display:flex;justify-content:space-between;font-size:12px;padding:10px 20px 4px;color:var(--p-muted);font-variant-numeric:tabular-nums}
+.body{flex:1;padding:6px 16px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd small{display:block;color:var(--p-muted);font-size:13px}
+.hd b{font-size:19px;font-weight:var(--p-wb)}
+.streak{display:flex;align-items:center;gap:4px;background:var(--p-surface);border:1px solid var(--p-line);border-radius:999px;padding:4px 10px 4px 6px;font-weight:var(--p-wb);font-size:15px;color:var(--p-ink)}
+.streak svg{width:22px;height:22px;color:var(--p-accent2)}
+.qc{background:var(--p-card);color:var(--p-card-ink);border-radius:var(--p-r);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--p-line);box-shadow:var(--p-shadow)}
+.qc .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.qc .sh{font-family:var(--p-shloka);font-size:16px;line-height:1.55}
+.qc .hi{font-family:var(--p-deva);font-size:14.5px;line-height:1.5;opacity:.92}
+.qa{display:flex;gap:8px}
+.qa span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:var(--p-wb);padding:8px 0;border-radius:var(--p-btnr);background:var(--p-btn);color:var(--p-btn-ink)}
+.qa span.alt{background:transparent;border:1px solid currentColor;color:inherit}
+.qa svg{width:16px;height:16px}
+.plan{display:flex;justify-content:space-between;align-items:baseline}
+.plan b{font-size:16px;font-weight:var(--p-wb)}
+.plan small{color:var(--p-muted);font-size:13px}
+.prog{height:8px;border-radius:99px;background:var(--p-line);overflow:hidden;margin-top:-6px}
+.prog i{display:block;height:100%;width:57%;background:var(--p-accent);border-radius:99px}
+.path{position:relative;flex:1;min-height:0}
+.node{position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:var(--p-wb);font-size:15px}
+.node.done{background:var(--p-accent);color:var(--p-on-accent)}
+.node.now{background:var(--p-surface);color:var(--p-accent);border:3px solid var(--p-accent);width:56px;height:56px;font-size:18px}
+.node.lock{background:var(--p-line);color:var(--p-muted)}
+.node svg{width:20px;height:20px}
+.nav{display:flex;justify-content:space-around;padding:8px 4px 12px;border-top:1px solid var(--p-line);background:var(--p-surface)}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--p-muted);min-width:0}
+.nav span.on{color:var(--p-accent);font-weight:var(--p-wb)}
+.nav svg{width:22px;height:22px}
+
+/* A · Prabhat */
+.a{--p-ui:'Poppins',system-ui,sans-serif;--p-shloka:'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;--p-deva:'Noto Sans Devanagari',sans-serif;--p-wb:600;--p-r:18px;--p-btnr:12px;--p-shadow:0 6px 18px -10px rgba(242,140,40,.5);
+  --p-bg:#FFF8EE;--p-surface:#FFFFFF;--p-ink:#2B2118;--p-muted:#7A6A5A;--p-line:#F1E2CC;--p-accent:#F28C28;--p-accent2:#F28C28;--p-on-accent:#fff;
+  --p-card:linear-gradient(160deg,#FFE7C4,#FFD08A);--p-card-ink:#2B2118;--p-btn:#2B2118;--p-btn-ink:#FFF8EE}
+.night .a{--p-bg:#1E1712;--p-surface:#2A211A;--p-ink:#F6EBDD;--p-muted:#B9A690;--p-line:#3A2E24;--p-accent:#F59A3D;--p-accent2:#FFC24D;--p-on-accent:#1E1712;
+  --p-card:linear-gradient(160deg,#3A2A1C,#2A211A);--p-card-ink:#F6EBDD;--p-btn:#F59A3D;--p-btn-ink:#1E1712;--p-shadow:none}
+/* B · Vrindavan */
+.b{--p-ui:'Nunito',system-ui,sans-serif;--p-shloka:'Noto Serif Devanagari',serif;--p-deva:'Baloo 2',sans-serif;--p-wb:800;--p-r:22px;--p-btnr:14px;--p-shadow:0 5px 0 #13568A;
+  --p-bg:#FAFAF5;--p-surface:#FFFFFF;--p-ink:#13314A;--p-muted:#5A6E80;--p-line:#E3EBEF;--p-accent:#12A4A0;--p-accent2:#F5A524;--p-on-accent:#fff;
+  --p-card:#1B6CA8;--p-card-ink:#FFFFFF;--p-btn:#F5C242;--p-btn-ink:#13314A}
+.b .node.done{box-shadow:0 5px 0 #0C7774}
+.b .node.now{box-shadow:0 5px 0 #0C7774}
+.b .node.lock{box-shadow:0 5px 0 #C9D6DD}
+.b .prog i{background:#7CC242}
+.night .b{--p-bg:#0E1E2B;--p-surface:#16303F;--p-ink:#EAF4F8;--p-muted:#9DB6C4;--p-line:#234356;--p-accent:#2CC4BF;--p-on-accent:#0E1E2B;--p-card:#1B5E8F;--p-shadow:0 5px 0 #0D3B5C}
+.night .b .node.lock{box-shadow:0 5px 0 #17303F}
+/* C · Mandir Sandhya */
+.c{--p-ui:'Lora',Georgia,serif;--p-shloka:'Martel','Noto Serif Devanagari',serif;--p-deva:'Mukta',sans-serif;--p-wb:600;--p-r:14px;--p-btnr:8px;--p-shadow:none;
+  --p-bg:#F3E3C3;--p-surface:#FBF3E2;--p-ink:#3A1010;--p-muted:#7A5A48;--p-line:#E3CFA6;--p-accent:#7A2420;--p-accent2:#B8862A;--p-on-accent:#FFE6B0;
+  --p-card:#5A1A1A;--p-card-ink:#F3E3C3;--p-btn:#D4A537;--p-btn-ink:#3A1010}
+.c .qc{border:1px solid #D4A537;border-top-left-radius:60px;border-top-right-radius:60px;padding-top:22px;text-align:center}
+.c .qa{text-align:left}
+.c .node{width:40px;height:40px}
+.c .node.done{background:radial-gradient(circle,#FFCF7A 0 30%,#D4A537 31% 60%,transparent 61%);color:transparent;box-shadow:0 0 18px 4px rgba(255,207,122,.55)}
+.c .node.now{background:var(--p-surface);border:2px solid #D4A537;color:var(--p-accent);width:48px;height:48px}
+.c .node.lock{background:radial-gradient(circle,var(--p-muted) 0 22%,transparent 23%);border:1px dashed var(--p-muted);opacity:.6;color:transparent}
+.night .c{--p-bg:#1C1B3A;--p-surface:#26244A;--p-ink:#F3E3C3;--p-muted:#BFAE8E;--p-line:#3A3866;--p-accent:#FFCF7A;--p-accent2:#FFCF7A;--p-on-accent:#1C1B3A;--p-card:#5A1A1A;--p-card-ink:#F3E3C3}
+@media (prefers-reduced-motion: reduce){.scr{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-jap" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 3.4"/><path d="M12 16.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bhajan" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><circle cx="15.5" cy="8.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.3 11.7 4.5 19.5M6 21l-3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-diya" viewBox="0 0 24 24"><path d="M3 14h18c-1 4-5 6-9 6s-8-2-9-6z" fill="currentColor"/><path d="M12 3c2.4 3 2.4 5.6 0 8-2.4-2.4-2.4-5 0-8z" fill="currentColor" opacity=".85"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="wrap">
+  <h1>Three looks for the Gita app</h1>
+  <p class="lede">The same Home screen in each style: today's streak, the Quote of the Day with WhatsApp sharing and audio, the 21-day Gita Essentials plan, and the five tabs. Switch between day and night to see how each one changes at sunset.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Time of day">
+      <button type="button" id="m-auto" data-m="auto">Auto</button>
+      <button type="button" id="m-day" data-m="day">Day</button>
+      <button type="button" id="m-night" data-m="night">Night</button>
+    </div>
+    <span class="hint" id="hint">Auto follows your clock: light from sunrise, dark from sunset.</span>
+  </div>
+
+  <div class="grid" id="grid">
+    <section class="col" data-s="a">
+      <div class="tag"><h2>A · Prabhat</h2><span>Dawn</span></div>
+      <div class="phone a"></div>
+      <div class="notes">
+        <span class="rec">APM's pick as the base</span>
+        <p>Warm, calm and clean, like early morning puja. Plenty of space, which keeps large text comfortable to read.</p>
+        <dl>
+          <dt>Colours</dt><dd class="sw"><i style="background:#F28C28"></i><i style="background:#FFB627"></i><i style="background:#FFF8EE"></i><i style="background:#2B2118"></i><i style="background:#3E8E5B"></i></dd>
+          <dt>Fonts</dt><dd>Poppins · Tiro Devanagari Sanskrit for shlokas</dd>
+          <dt>Path</dt><dd>Round stops along a gentle river</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="col" data-s="b">
+      <div class="tag"><h2>B · Vrindavan</h2><span>Playful</span></div>
+      <div class="phone b"></div>
+      <div class="notes">
+        <p>Bright peacock colours and chunky buttons, closest to Duolingo. Matches the Hanuman game best, but can feel light for scripture.</p>
+        <dl>
+          <dt>Colours</dt><dd class="sw"><i style="background:#1B6CA8"></i><i style="background:#12A4A0"></i><i style="background:#7CC242"></i><i style="background:#F5C242"></i><i style="background:#FAFAF5"></i></dd>
+          <dt>Fonts</dt><dd>Nunito · Baloo 2 for Hindi</dd>
+          <dt>Path</dt><dd>Raised, tappable stops by the Yamuna</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="col" data-s="c">
+      <div class="tag"><h2>C · Mandir Sandhya</h2><span>Temple evening</span></div>
+      <div class="phone c"></div>
+      <div class="notes">
+        <p>Maroon, gold and lamp-light, with a temple-arch quote card. The most reverent of the three, and at its best at night.</p>
+        <dl>
+          <dt>Colours</dt><dd class="sw"><i style="background:#5A1A1A"></i><i style="background:#1C1B3A"></i><i style="background:#D4A537"></i><i style="background:#FFCF7A"></i><i style="background:#F3E3C3"></i></dd>
+          <dt>Fonts</dt><dd>Lora · Martel and Mukta for Hindi</dd>
+          <dt>Path</dt><dd>A row of diyas: finished days are lit</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <footer>All three use the same screen layout, so choosing one changes only colours, fonts and the look of the path. Mixing is possible too, for example Prabhat by day with Mandir Sandhya by night. The shloka is Gita 2.47. The Hindi line is a placeholder meaning until the translation source is settled.</footer>
+</div>
+
+<script>
+(function(){
+  var NODES=[{c:'done',x:62,y:6},{c:'done',x:150,y:62},{c:'now',x:96,y:124,t:'12'},{c:'lock',x:30,y:196},{c:'lock',x:150,y:250}];
+  function ic(id){return '<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>';}
+  function phone(night){
+    var nodes=NODES.map(function(n){
+      var inner=n.c==='done'?ic('check'):n.c==='lock'?ic('lock'):n.t;
+      return '<div class="node '+n.c+'" style="left:'+n.x+'px;top:'+n.y+'px">'+inner+'</div>';
+    }).join('');
+    var tabs=[['home','Home'],['jap','Naam Jap'],['book','My Books'],['bhajan','Bhajan'],['game','Game']].map(function(t,i){
+      return '<span'+(i===0?' class="on"':'')+'>'+ic(t[0])+t[1]+'</span>';}).join('');
+    return '<div class="scr" role="img" aria-label="Home screen mockup">'+
+      '<div class="sb"><span>'+(night?'7:12 pm':'6:42 am')+'</span><span>4G · 82%</span></div>'+
+      '<div class="body">'+
+        '<div class="hd"><div><small>'+(night?'Good evening':'Good morning')+'</small><b>Kamla ji</b></div>'+
+        '<div class="streak">'+ic('diya')+'12</div></div>'+
+        '<div class="qc"><div class="lbl">Quote of the Day · Gita 2.47</div>'+
+          '<div class="sh" lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</div>'+
+          '<div class="hi" lang="hi">तुम्हारा अधिकार केवल कर्म पर है, उसके फल पर कभी नहीं।</div>'+
+          '<div class="qa"><span>'+ic('share')+'WhatsApp</span><span class="alt">'+ic('play')+'Listen</span></div></div>'+
+        '<div class="plan"><b>Gita Essentials</b><small>Day 12 of 21</small></div>'+
+        '<div class="prog"><i></i></div>'+
+        '<div class="path">'+nodes+'</div>'+
+      '</div>'+
+      '<nav class="nav">'+tabs+'</nav></div>';
+  }
+  var grid=document.getElementById('grid'), hint=document.getElementById('hint');
+  function isNightNow(){var d=new Date(),m=d.getHours()*60+d.getMinutes();return m<360||m>=1110;}
+  function apply(mode){
+    var night=mode==='night'||(mode==='auto'&&isNightNow());
+    grid.classList.toggle('night',night);
+    document.querySelectorAll('.phone').forEach(function(p){p.innerHTML=phone(night);});
+    document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode));});
+    hint.textContent=mode==='auto'?'Auto follows your clock: light from sunrise, dark from sunset. Showing '+(night?'night':'day')+' now.':'Showing the '+mode+' theme.';
+    try{localStorage.setItem('gita-looks-mode',mode);}catch(e){}
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.m);});});
+  var start='auto';try{start=localStorage.getItem('gita-looks-mode')||'auto';}catch(e){}
+  apply(start);
+})();
+</script>
