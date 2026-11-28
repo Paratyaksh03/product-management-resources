@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gita</title>
+<style>
+:root{--bg:#FBF4E6;--card:#FFFDF8;--ink:#2B1B10;--quiet:#6F5A47;--line:#E7D8BE;--brand:#B4510F;--deep:#8A3A0B;--soft:#F8E4C4;--good:#2F6B3C;--scale:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Noto Sans",sans-serif;font-size:calc(18px*var(--scale));line-height:1.6}
+#app{display:flex;flex-direction:column;height:100%}
+header{background:var(--deep);color:#FFF6E8;padding:12px 16px;display:flex;align-items:center;gap:8px;min-height:60px;flex:none}
+header h1{font-size:1.15rem;margin:0;font-weight:700;flex:1;line-height:1.3}
+.ib{background:none;border:0;color:inherit;font:inherit;font-size:1.3rem;min-width:44px;min-height:44px;padding:0}
+main{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);flex:none}
+nav button{flex:1;min-width:0;padding-left:0!important;padding-right:0!important;border:0;background:none;font:inherit;font-size:14px;color:var(--quiet);padding:8px 2px;min-height:64px;line-height:1.25}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--deep);font-weight:700;background:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.ref{color:var(--brand);font-weight:700;font-size:.92rem;margin:0 0 8px}
+.sa{font-size:1.2rem;line-height:1.75;color:var(--deep);white-space:pre-line;font-weight:600;margin:0 0 14px}
+.mean{font-size:1.08rem;margin:0}
+.src{font-size:.75rem;color:var(--quiet);margin:10px 0 0}
+.streak{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.streak strong{font-size:1.8rem;color:var(--deep);line-height:1}
+.streak span{font-size:.92rem;line-height:1.35}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:10px 14px;margin-top:10px}
+.btn.alt{background:var(--card);color:var(--deep);border:1.5px solid var(--brand)}
+.btn.good{background:var(--good)}
+.row{display:flex;gap:8px;margin-top:12px}
+.row .btn{margin-top:0;flex:1;font-size:.86rem;padding:8px 2px;line-height:1.25}
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:inherit;color:inherit;min-height:60px}
+.li i{font-style:normal;color:var(--quiet);font-size:.84rem;display:block;line-height:1.35}
+.li .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:700}
+.li .n.ok{background:var(--good);color:#fff}
+.li>span:last-child{flex:1;min-width:0}
+textarea{width:100%;min-height:96px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);margin-top:6px}
+label.f{display:block;font-weight:700;margin:0 0 6px}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:52px;border:1.5px solid var(--brand);background:var(--card);color:var(--deep);font:inherit;border-radius:10px;padding:4px}
+.seg button.on{background:var(--brand);color:#fff;font-weight:700}
+input[type=time]{font:inherit;font-size:1.3rem;padding:10px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:56px}
+.reward{border:2px solid var(--good);background:#F1F8EF}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{min-height:52px;background:var(--card);border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink)}
+.muted{color:var(--quiet);font-size:.92rem}
+h2{font-size:1.15rem;margin:0 0 10px;color:var(--deep);line-height:1.35}
+.vc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font:inherit;color:inherit}
+.vc b{display:block;color:var(--brand);font-size:.86rem;margin-bottom:2px}
+.vc .vs{display:block;color:var(--deep);font-weight:600;line-height:1.5}
+.vc .vh{display:block;color:var(--quiet);font-size:.86rem;line-height:1.4;margin-top:4px}
+.pos{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 10px;font-size:.82rem;color:var(--quiet)}.pos b{color:var(--deep)}
+.dots{display:flex;justify-content:center;gap:8px;margin:-4px 0 12px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--brand);transform:scale(1.25)}
+#m{touch-action:pan-y;overflow-x:hidden}#sw{will-change:transform}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--brand);background:var(--card);color:var(--deep);font:inherit;font-size:.92rem}
+.chips button.on{background:var(--brand);color:#fff;font-weight:700}
+.guest{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:.86rem;line-height:1.35;margin-bottom:12px}
+.guest span{flex:1}.guest button{flex:none;border:0;background:none;color:var(--deep);font:inherit;font-weight:700;min-height:40px;text-decoration:underline}
+.ring{display:block;width:min(78vw,300px);aspect-ratio:1;margin:4px auto 0;border:0;border-radius:50%;background:none;padding:0;position:relative;color:inherit;font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ring .mid strong{font-size:calc(4rem*var(--scale));line-height:1;color:var(--deep)}
+.ring .mid em{font-style:normal;font-size:.86rem;color:var(--quiet);margin-top:6px}
+.ring .mid .mn{font-weight:700;color:var(--brand);margin-bottom:6px;max-width:70%;text-align:center;line-height:1.25}
+.ring:active strong{transform:scale(.96)}
+.jstat{display:flex;justify-content:space-around;text-align:center;margin:14px 0 4px}
+.jstat b{display:block;font-size:1.4rem;color:var(--deep)}.jstat span{font-size:.8rem;color:var(--quiet)}
+.mdone{text-align:center;font-weight:700;color:var(--good);min-height:1.6em;margin:6px 0 0}
+.wk{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:6px}
+.wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--quiet)}
+.wk i{display:block;width:100%;background:var(--brand);border-radius:6px 6px 0 0;min-height:2px}
+.wk div.old i{background:#C9A27E}.wk b{font-size:.72rem;color:var(--ink);font-weight:600}
+.toggles{display:flex;gap:8px;margin-top:10px}.toggles button{flex:1;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:.82rem;color:var(--quiet);padding:4px}
+.toggles button.on{border-color:var(--brand);color:var(--deep);font-weight:700}
+.veil{position:fixed;inset:0;background:rgba(43,27,16,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:20px 18px 22px}
+.sheet h2{margin:0 0 8px}.sheet p{margin:0 0 6px}
+.bj{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px;font:inherit;color:inherit;min-height:72px}
+.bj .th{flex:none;width:112px;aspect-ratio:16/9;border-radius:8px;background:var(--soft);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--brand);font-size:1.6rem}.bj .th::before{content:'♪'}.bj .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bj span{min-width:0}.bj b{display:block;line-height:1.3;color:var(--deep)}.bj i{display:block;font-style:normal;font-size:.8rem;color:var(--quiet);line-height:1.35}
+</style></head><body><div id="app"><header id="hd"></header><main id="m"></main><nav id="nv"></nav></div>
+<script src="verses.js"></script>
+<script>
+"use strict";
+const N=window.Native||{playYouTube(id){window.open('https://www.youtube.com/watch?v='+id)},jaapMode(){},vibrate(){},notifAllowed(){return true},askNotif(){},setReminder(){},cancelReminder(){},testReminder(){},speak(){},stopSpeak(){},share(){},exit(){}};
+const T={hi:{app:'गीता',today:'आज',ch:'अध्याय',plan:'18 दिन',saved:'सहेजे',set:'सेटिंग',todayV:'आज का श्लोक',streak:'दिन लगातार',start:'आज से शुरुआत करें',listen:'सुनें',stop:'रोकें',save:'सहेजें',savedOn:'सहेजा',wa:'WhatsApp',done:'आज का पाठ पूरा किया',doneOn:'आज का पाठ पूरा हुआ',chN:n=>'अध्याय '+n,vs:n=>n+' श्लोक',verse:'श्लोक',prev:'पिछला',next:'अगला',planT:'18 दिन, 18 अध्याय',planS:'हर दिन एक अध्याय के 3 चुने हुए श्लोक',day:n=>'दिन '+n,dayDone:'यह दिन पूरा किया',dayOk:'यह दिन पूरा हुआ',none:'अभी कोई श्लोक सहेजा नहीं है। श्लोक पर "सहेजें" दबाएँ।',note:'आपकी बात',notePh:'यहाँ लिखें…',noteSave:'लिखा हुआ रखें',noteOk:'रख लिया',reflect:['आज इस श्लोक की कौन-सी बात आपके काम आएगी?','यह श्लोक किस व्यक्ति को याद दिलाता है?','आज आप इसे कहाँ अपना सकते हैं?','इस श्लोक को अपने शब्दों में कैसे कहेंगे?'],lang:'भाषा',size:'अक्षरों का आकार',s:['बड़ा','और बड़ा','सबसे बड़ा'],rem:'रोज़ याद दिलाएँ',remOn:'चालू',remOff:'बंद',time:'समय',test:'अभी एक सूचना देखें',use:'मेरा पाठ',days:'कुल दिन',best:'सबसे लंबा क्रम',opens:'ऐप खोला',about:'पाठ के स्रोत',credit:'संस्कृत श्लोक और अनुवाद: Ved Vyas Foundation का खुला डेटा। हिंदी: स्वामी रामसुखदास (18.2 का अर्थ: स्वामी तेजोमयानंद)। English: Swami Sivananda। यह पारिवारिक परीक्षण संस्करण है।',wel:'गीता में आपका स्वागत है',welS:'रोज़ 2 मिनट, एक श्लोक।',q1:'पढ़ने की भाषा चुनें',q2:'रोज़ किस समय याद दिलाएँ?',go:'शुरू करें',skip:'अभी नहीं',ttsFail:'इस फ़ोन में हिंदी आवाज़ उपलब्ध नहीं है। फ़ोन की Settings में Text-to-speech देखें।',bravo:['बहुत सुंदर!','आज का पाठ हो गया।','धन्यवाद, कल फिर मिलेंगे।','आपने आज समय निकाला।'],mile:n=>n+' दिन पूरे हुए!',more:'एक और श्लोक पढ़ें',revisit:'आपका सहेजा हुआ श्लोक',share:'साझा करें',sig:'— भगवद्गीता',pick:'कोई अचानक चुना श्लोक'},
+en:{app:'Gita',today:'Today',ch:'Chapters',plan:'Plan',saved:'Saved',set:'Settings',todayV:"Today's verse",streak:'day streak',start:'Start today',listen:'Listen',stop:'Stop',save:'Save',savedOn:'Saved',wa:'WhatsApp',done:"Finished today's reading",doneOn:"Today's reading is done",chN:n=>'Chapter '+n,vs:n=>n+' verses',verse:'Verse',prev:'Previous',next:'Next',planT:'18 days, 18 chapters',planS:'Three chosen verses from one chapter each day',day:n=>'Day '+n,dayDone:'Finish this day',dayOk:'This day is done',none:'No saved verses yet. Tap "Save" on a verse.',note:'Your note',notePh:'Write here…',noteSave:'Keep note',noteOk:'Kept',reflect:['What from this verse will help you today?','Who does this verse remind you of?','Where can you use this today?','How would you say this in your own words?'],lang:'Language for meaning',size:'Text size',s:['Large','Larger','Largest'],rem:'Daily reminder',remOn:'On',remOff:'Off',time:'Time',test:'Show a sample reminder',use:'My reading',days:'Total days',best:'Longest streak',opens:'App opened',about:'Text sources',credit:'Sanskrit and translations: Ved Vyas Foundation open data. Hindi: Swami Ramsukhdas (18.2: Swami Tejomayananda). English: Swami Sivananda. This is a family test version.',swipeV:'Swipe to change verse',ofV:(a,b)=>'Verse '+a+' of '+b,swipeT:'Swipe right for earlier verses',back:'Back to today',ago:n=>n===1?'Yesterday':n+' days ago',verseN:n=>'Verse '+n,wel:'Welcome to Gita',welS:'One verse, 2 minutes a day.',q1:'Show the meaning in',q2:'When should we remind you each day?',go:'Begin',skip:'Not now',ttsFail:'No voice for this language on this phone. Check Text-to-speech in phone Settings.',bravo:['Beautiful.',"Today's reading is done.",'Thank you, see you tomorrow.','You made time today.'],mile:n=>n+' days complete!',more:'Read one more verse',revisit:'A verse you saved',share:'Share',sig:'— Bhagavad Gita',pick:'A verse picked at random'}};
+const PLAN=[[[1,1],[1,28],[1,47]],[[2,47],[2,20],[2,62]],[[3,19],[3,21],[3,35]],[[4,7],[4,8],[4,38]],[[5,10],[5,18],[5,29]],[[6,5],[6,17],[6,35]],[[7,7],[7,16],[7,19]],[[8,5],[8,7],[8,14]],[[9,22],[9,26],[9,27]],[[10,8],[10,20],[10,41]],[[11,32],[11,33],[11,55]],[[12,13],[12,15],[12,20]],[[13,7],[13,27],[13,34]],[[14,5],[14,24],[14,26]],[[15,1],[15,7],[15,15]],[[16,1],[16,21],[16,24]],[[17,15],[17,16],[17,20]],[[18,65],[18,66],[18,78]]];
+const MILES=[3,7,18,30,60,100,180,365];
+const DEF={lang:'hi',size:0,setup:false,remind:{on:false,h:7,m:0},done:{},opens:{},saved:[],notes:{},plan:{}};
+let S=Object.assign({},DEF);
+try{const r=localStorage.getItem('gita');if(r)S=Object.assign({},DEF,JSON.parse(r))}catch(e){}
+function persist(){try{localStorage.setItem('gita',JSON.stringify(S))}catch(e){}}
+const t=()=>T.en;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function epochDay(d=new Date()){return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)}
+const key=d=>{return String(d)};
+const today=()=>key(epochDay());
+function dailyIndex(day=epochDay()){return GE[(day*277)%GE.length]}
+function find(c,n){return GV.findIndex(v=>v[0]===c&&v[1]===n)}
+const ref=i=>GV[i][0]+'.'+GV[i][1];
+const mean=i=>S.lang==='en'?GV[i][4]:GV[i][3];
+function streak(){let d=epochDay();if(!S.done[d])d--;let c=0;while(S.done[d]){c++;d--}return c}
+function bestStreak(){const k=Object.keys(S.done).map(Number).sort((a,b)=>a-b);let b=0,c=0,p=null;for(const x of k){c=(p!==null&&x===p+1)?c+1:1;p=x;if(c>b)b=c}return b}
+let stack=[];let tab='today';let speaking=false;
+function head(title,back){$('#hd').innerHTML=(back?'<button class="ib" onclick="appBack()" aria-label="back">←</button>':'')+'<h1>'+esc(title)+'</h1>'}
+function navbar(show){const n=$('#nv');if(!show){n.style.display='none';return}n.style.display='flex';const x=t();
+n.innerHTML=[['today','ॐ',x.today],['ch','☰',x.ch],['plan','18',x.plan],['jaap','◎','Jaap'],['saved','★',x.saved],['set','⚙',x.set]].map(a=>`<button class="${tab===a[0]?'on':''}" onclick="go('${a[0]}')"><b>${a[1]}</b>${a[2]}</button>`).join('')}
+let swipeH={};function setSwipe(left,right){swipeH={left,right}}
+function show(html){const m=$('#m');swipeH={};m.innerHTML='<div id="sw">'+html+'</div>';m.scrollTop=0}
+(function(){const m=$('#m');let x0=0,y0=0,dx=0,on=false,dead=false;
+const el=()=>$('#sw');
+m.addEventListener('touchstart',e=>{const a=e.target.tagName;dead=(a==='TEXTAREA'||a==='INPUT'||e.touches.length>1);x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;on=false},{passive:true});
+m.addEventListener('touchmove',e=>{if(dead)return;const X=e.touches[0].clientX-x0,Y=e.touches[0].clientY-y0;if(!on){if(Math.abs(X)<12)return;if(Math.abs(Y)>Math.abs(X)){dead=true;return}on=true}dx=X;const has=dx<0?swipeH.left:swipeH.right;const w=el();if(w){w.style.transition='none';w.style.transform='translateX('+(has?dx:dx*.22)+'px)'}e.preventDefault()},{passive:false});
+m.addEventListener('touchend',()=>{if(!on)return;on=false;const w=el();const fn=dx<0?swipeH.left:swipeH.right;if(fn&&Math.abs(dx)>64){const dir=dx<0?-1:1;w.style.transition='transform .16s ease-in';w.style.transform='translateX('+dir*innerWidth+'px)';setTimeout(()=>{fn();const n=el();if(n){n.style.transition='none';n.style.transform='translateX('+(-dir*innerWidth)+'px)';requestAnimationFrame(()=>{n.style.transition='transform .2s ease-out';n.style.transform='none'})}},160)}else if(w){w.style.transition='transform .18s ease-out';w.style.transform='none'}});
+window.__swipe=(d)=>{const fn=d==='left'?swipeH.left:swipeH.right;if(fn)fn()};})();
+function go(k){stopTts();tab=k;stack=[];off=0;if(k!=='jaap')try{N.jaapMode(false,false)}catch(e){}({today:vToday,ch:vChapters,plan:vPlan,jaap:vJaap,saved:vSaved,set:vSettings})[k]()}
+function push(fn){stopTts();stack.push(fn);fn()}
+window.appBack=function(){stopTts();if(stack.length>1){stack.pop();stack[stack.length-1]()}else if(stack.length===1){stack=[];go(tab)}else if(tab!=='today'&&S.setup){go('today')}else N.exit()};
+function vcard(i,opt={}){const x=t(),sv=S.saved.includes(i);return `<article class="card"><p class="ref">${esc(opt.label||x.verse)} · ${x.sig.replace('— ','')} ${ref(i)}</p><p class="sa">${esc(GV[i][2])}</p><p class="mean">${esc(mean(i))}</p><div class="row"><button class="btn alt" id="l${i}" onclick="say(${i})">${x.listen}</button><button class="btn alt" onclick="toggleSave(${i},this)">${sv?x.savedOn:x.save}</button><button class="btn alt" onclick="shareV(${i},true)">${x.wa}</button></div></article>`}
+window.say=function(i){const x=t(),b=$('#l'+i);if(speaking){stopTts();return}speaking=true;if(b)b.textContent=x.stop;N.speak(mean(i),S.lang,x.ttsFail);setTimeout(()=>{if(speaking)stopTts()},Math.min(60000,mean(i).length*140+2500))};
+function stopTts(){if(speaking){speaking=false;N.stopSpeak();document.querySelectorAll('[id^=l]').forEach(b=>{if(b.tagName==='BUTTON')b.textContent=t().listen})}}
+window.toggleSave=function(i,b){const k=S.saved.indexOf(i);if(k>=0)S.saved.splice(k,1);else S.saved.unshift(i);persist();b.textContent=S.saved.includes(i)?t().savedOn:t().save};
+window.shareV=function(i,w){const x=t();N.share(GV[i][2]+'\n\n'+mean(i)+'\n\n'+x.sig+' '+ref(i),w,x.share)};
+function noteBox(i){const x=t();const q=x.reflect[i%x.reflect.length];return `<section class="card"><label class="f" for="nt">${esc(q)}</label><textarea id="nt" placeholder="${esc(x.notePh)}">${esc(S.notes[i]||'')}</textarea><button class="btn alt" onclick="saveNote(${i},this)">${x.noteSave}</button></section>`}
+window.saveNote=function(i,b){const v=$('#nt').value.trim();if(v)S.notes[i]=v;else delete S.notes[i];persist();b.textContent=t().noteOk;setTimeout(()=>{b.textContent=t().noteSave},1500)};
+function streakBar(){const x=t(),n=streak();return `<div class="streak"><strong>${n}</strong><span>${n?x.streak+(n>=7&&!S.user?'. Sign in to count past 7.':''):x.start}</span></div>`}
+let off=0;function dots(){let h='';for(let k=6;k>=0;k--)h+=`<i class="${k===off?'on':''}"></i>`;return `<div class="dots">${h}</div>`}
+function vToday(){if(!off&&S.setup)setTimeout(maybeAsk,0);const x=t(),i=dailyIndex(epochDay()-off),dn=!!S.done[epochDay()];head(x.app);navbar(true);
+const bh=`<button class="li" style="margin-top:14px" onclick="openBhajans()"><span class="n">♪</span><span><b>Bhajans</b><i>Listen to devotional songs from their official channels</i></span></button>`;const act=off?`<button class="btn alt" onclick="off=0;vToday()">${x.back}</button>`:(dn?`<button class="btn good" disabled>✓ ${x.doneOn}</button><div id="rw">${reward()}</div>`:`<button class="btn" onclick="finish()">${x.done}</button>`);
+show(streakBar()+dots()+vcard(i,{label:off?x.ago(off):x.todayV})+act+bh+`<p class="muted" style="text-align:center;margin:12px 0 0">${x.swipeT}</p><div style="height:14px"></div>`+noteBox(i));
+setSwipe(off>0?()=>{off--;vToday()}:null,off<6?()=>{off++;vToday()}:null)}
+function reward(){const x=t(),n=streak(),seed=epochDay(),msg=x.bravo[seed%x.bravo.length];let extra='';if(MILES.includes(n))extra=`<p style="font-weight:700;margin:6px 0 0">${x.mile(n)}</p>`;const kind=seed%3;let b=`<button class="btn alt" onclick="bonus()">${x.more}</button>`;if(kind===1&&S.saved.length)b=`<button class="btn alt" onclick="openV(${S.saved[seed%S.saved.length]},'${x.revisit}')">${x.revisit}</button>`;return `<section class="card reward"><p style="margin:0;font-weight:700">${msg}</p>${extra}${b}</section>`}
+window.finish=function(){off=0;S.done[epochDay()]=1;persist();vToday();const r=$('#rw');if(r)r.scrollIntoView({behavior:'smooth',block:'center'})};
+window.bonus=function(){const i=GE[Math.floor(Math.random()*GE.length)];openV(i,t().pick)};
+window.openV=function(i,label){push(()=>{head(label||ref(i),true);navbar(true);show(vcard(i,{label})+noteBox(i))})};
+function vChapters(){const x=t();head(x.ch);navbar(true);show(GC.map((c,k)=>`<button class="li" onclick="openCh(${k+1})"><span class="n">${k+1}</span><span><b>${esc(c[1])}</b><i>${esc(c[0])}, ${x.vs(GV.filter(v=>v[0]===k+1).length)}</i></span></button>`).join(''))}
+window.openCh=function(c){push(()=>{const x=t(),L=GV.map((v,i)=>[v,i]).filter(a=>a[0][0]===c);head(x.chN(c),true);navbar(true);show(`<h2>${esc(GC[c-1][1])}</h2><p class="muted" style="margin-top:-6px">${esc(GC[c-1][0])}</p>`+L.map(a=>`<button class="vc" onclick="readV(${a[1]})"><b>${x.verseN(a[0][1])}</b><span class="vs">${esc(a[0][2].split('\n').filter(l=>!/उवाच$/.test(l))[0]||a[0][2].split('\n')[0])}</span><span class="vh">${esc(mean(a[1]).slice(0,74))}…</span></button>`).join(''))})};
+window.readV=function(i){push(()=>{drawRead(i)})};
+function drawRead(i){const x=t();head(x.chN(GV[i][0])+' · '+ref(i),true);navbar(true);const tot=GV.filter(v=>v[0]===GV[i][0]).length;show(`<p class="pos"><b>${x.ofV(GV[i][1],tot)}</b><span>${x.swipeV}</span></p>`+vcard(i)+noteBox(i));setSwipe(i<GV.length-1?()=>stepV(i+1):null,i?()=>stepV(i-1):null)}
+window.stepV=function(i){stopTts();stack[stack.length-1]=()=>drawRead(i);drawRead(i)};
+function vPlan(){const x=t();head(x.planT);navbar(true);show(`<p class="muted">${x.planS}</p>`+PLAN.map((d,k)=>`<button class="li" onclick="openDay(${k})"><span class="n ${S.plan[k]?'ok':''}">${S.plan[k]?'✓':k+1}</span><span><b>${x.day(k+1)}</b><i>${esc(GC[k][1])}</i></span></button>`).join(''))}
+window.openDay=function(k){push(()=>{const x=t();head(x.day(k+1),true);navbar(true);show(`<h2>${esc(GC[k][1])}</h2>`+PLAN[k].map(p=>vcard(find(p[0],p[1]))).join('')+(S.plan[k]?`<button class="btn good" disabled>✓ ${x.dayOk}</button>`:`<button class="btn" onclick="finishDay(${k})">${x.dayDone}</button>`))})};
+window.finishDay=function(k){S.plan[k]=epochDay();S.done[epochDay()]=1;persist();stack[stack.length-1]()};
+function vSaved(){const x=t();head(x.saved);navbar(true);if(!S.saved.length){show(`<p class="muted">${esc(x.none)}</p>`);return}show(S.saved.map(i=>`<button class="li" onclick="openV(${i},'${ref(i)}')"><span class="n">★</span><span><b>${ref(i)}</b><i>${esc(mean(i).slice(0,80))}…</i></span></button>`).join(''))}
+function pad(n){return String(n).padStart(2,'0')}
+function vSettings(){const x=t(),r=S.remind;head(x.set);navbar(true);show(`<section class="card"><label class="f">${x.lang}</label><div class="seg"><button class="${S.lang==='hi'?'on':''}" onclick="setLang('hi')">Hindi</button><button class="${S.lang==='en'?'on':''}" onclick="setLang('en')">English</button></div></section>
+<section class="card"><label class="f">${x.size}</label><div class="seg">${x.s.map((n,k)=>`<button class="${S.size===k?'on':''}" onclick="setSize(${k})">${n}</button>`).join('')}</div></section>
+<section class="card"><label class="f">${x.rem}</label><div class="seg"><button class="${r.on?'on':''}" onclick="setRem(true)">${x.remOn}</button><button class="${r.on?'':'on'}" onclick="setRem(false)">${x.remOff}</button></div><label class="f" for="tm" style="margin-top:12px">${x.time}</label><input id="tm" type="time" value="${pad(r.h)}:${pad(r.m)}" onchange="setTime(this.value)"><button class="btn alt" onclick="N.testReminder()">${x.test}</button></section>
+<section class="card"><label class="f">${x.use}</label><p style="margin:0">${x.days}: <b>${Object.keys(S.done).length}</b><br>${x.streak}: <b>${streak()}</b><br>${x.best}: <b>${bestStreak()}</b><br>${x.opens}: <b>${Object.keys(S.opens).length}</b></p></section>
+<section class="card"><label class="f">${x.about}</label><p class="src" style="margin:0">${x.credit}</p></section>`)}
+window.N=N;
+function syncRem(){const r=S.remind;if(r.on)N.setReminder(r.h,r.m,S.lang);else N.cancelReminder()}
+window.setLang=function(l){S.lang=l;document.documentElement.lang=l;persist();syncRem();S.setup?go(tab):vSetup()};
+function applySize(){document.documentElement.style.setProperty('--scale',[1,1.15,1.3][S.size]||1)}
+window.setSize=function(k){S.size=k;persist();applySize();vSettings()};
+window.setRem=function(on){S.remind.on=on;if(on&&!N.notifAllowed())N.askNotif();persist();syncRem();vSettings()};
+window.setTime=function(v){const p=v.split(':');S.remind.h=+p[0];S.remind.m=+p[1];persist();syncRem()};
+function vSetup(){const x=t(),r=S.remind;head(x.app);navbar(false);show(`<h2 style="font-size:1.4rem">${x.wel}</h2><p>${x.welS}</p><section class="card"><label class="f">${x.q1}</label><div class="seg"><button class="${S.lang==='hi'?'on':''}" onclick="setLang('hi')">Hindi</button><button class="${S.lang==='en'?'on':''}" onclick="setLang('en')">English</button></div></section><section class="card"><label class="f" for="st">${x.q2}</label><input id="st" type="time" value="${pad(r.h)}:${pad(r.m)}"></section><button class="btn" onclick="endSetup(true)">${x.go}</button><button class="btn alt" onclick="endSetup(false)">${x.skip}</button>`)}
+window.endSetup=function(on){S.guestAsk=epochDay();const v=$('#st').value||'07:00',p=v.split(':');S.remind={on,h:+p[0],m:+p[1]};S.setup=true;if(on&&!N.notifAllowed())N.askNotif();persist();syncRem();go('today')};
+S.opens[epochDay()]=1;persist();applySize();document.documentElement.lang=S.lang;
+
+/* ---------- Bhajans: official uploads, played in YouTube's embedded player ---------- */
+const BHAJANS=[
+['MyNSOu-Fl-k','Sri Ramachandra Kripalu','Sooryagayathri','Kuldeep M Pai','UC9-eoxoyevtmi73qPRqJwUA'],
+['igJHuojQHeo','Shri Ramchandra Kripalu','Suresh Wadkar','T-Series Bhakti Sagar','UCaayLD9i5x4MmIoVZxXSv_g'],
+['5-Xoh7jKVo8','Achyutam Keshavam','Alka Yagnik','Zee Music Devotional','UCAxc94GxnW6mi1ACG_gElIQ'],
+['gvu891ubYWE','Achyutam Keshavam','Ankit Batra','Date With Divine','UCW9p1a_A8_VlbL6fgKgYJAA'],
+['1qmPNot9NJs','Shri Krishna Govind Hare Murari','Jubin Nautiyal','T-Series','UCq-Fj5jknLsUf-MWSy4_brA'],
+['13bZQXal5Bc','Hare Krishna','Prerna Makin','Prerna Makin','UCbAab2ckbuuUzI2KqmHxZtw'],
+['rbvww26oMQ4','Vaishnava Janato','Sooryagayathri, Rahul Vellal and others','Kuldeep M Pai','UC9-eoxoyevtmi73qPRqJwUA'],
+['xipue67yfPQ','Vaishnav Jan To','Sanjeevani Bhelande','Rajshri Soul','UCxoQaZS8YdKkyfBwGZay-Xg'],
+['_Gc3ysO1AXo','Vaishnav Jan To','Doordarshan','Doordarshan National','UCSjPe5kinQtwcyHcFJyyMfw'],
+['vmNjc_EzQx8','Om Namah Shivaya, 1008 times','Anandmurti Gurumaa','Mystica Music','UCPqYEzL1g3s4g_N_Np42Xdw']];
+window.openBhajans=function(){push(()=>{head('Bhajans',true);navbar(true);show(`<p class="muted" style="margin-top:0">Songs play from each singer's or label's official YouTube channel. Needs internet.</p>`+BHAJANS.map((b,k)=>`<button class="bj" onclick="playB(${k})"><span class="th"><img src="https://i.ytimg.com/vi/${b[0]}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span><b>${esc(b[1])}</b><i>${esc(b[2])}</i><i>${esc(b[3])}</i></span></button>`).join(''))})};
+window.playB=function(k){const b=BHAJANS[k];N.playYouTube(b[0],b[1]+' · '+b[2],b[3],b[4])};
+/* ---------- Naam Jaap counter ---------- */
+const MANTRAS=[['radhe','Radhe Radhe','राधे राधे'],['ram','Ram','राम'],['hk','Hare Krishna Mahamantra','हरे कृष्ण महामंत्र'],['shiv','Om Namah Shivaya','ॐ नमः शिवाय'],['vasu','Om Namo Bhagavate Vasudevaya','ॐ नमो भगवते वासुदेवाय'],['gayatri','Gayatri Mantra','गायत्री मंत्र']];
+const KEEP=7,MALA=108;
+function J(){if(!S.jaap)S.jaap={m:'radhe',days:{},vib:true,vol:true};return S.jaap}
+function prune(){if(S.user)return;const min=epochDay()-(KEEP-1),j=J();
+for(const o of [j.days,S.done,S.opens])for(const d of Object.keys(o))if(+d<min)delete o[d];
+for(const k of Object.keys(S.plan)){if(S.plan[k]===1||S.plan[k]===true)S.plan[k]=epochDay();if(S.plan[k]<min)delete S.plan[k]}}
+const dayTotal=d=>{const o=J().days[d]||{};return Object.values(o).reduce((a,b)=>a+b,0)};
+const dname=(d,o)=>new Date(d*864e5).toLocaleDateString('en-IN',Object.assign({timeZone:'UTC'},o||{day:'numeric',month:'short'}));
+function jaapCount(){const j=J(),o=j.days[epochDay()]||{};return o[j.m]||0}
+function ringSvg(n){const c=150,r=136;let h='';for(let k=0;k<MALA;k++){const a=k/MALA*2*Math.PI-Math.PI/2;h+=`<circle cx="${(c+r*Math.cos(a)).toFixed(1)}" cy="${(c+r*Math.sin(a)).toFixed(1)}" r="${k===n-1?6.5:4.2}" fill="${k<n?'#B4510F':'#E7D8BE'}"/>`}return `<svg viewBox="0 0 300 300" aria-hidden="true">${h}<circle cx="150" cy="${150-r}" r="7" fill="none" stroke="#8A3A0B" stroke-width="2"/></svg>`}
+function drawRing(msg){const c=jaapCount(),inM=c%MALA,m=MANTRAS.find(x=>x[0]===J().m);const b=$('#ring');if(!b)return;
+b.innerHTML=ringSvg(c&&!inM?MALA:inM)+`<div class="mid"><span class="mn">${esc(S.lang==='en'?m[1]:m[2])}</span><strong>${c&&!inM?MALA:inM}</strong><em>of ${MALA}</em></div>`;
+$('#jm').textContent=Math.floor(c/MALA);$('#jc').textContent=c;$('#jt').textContent=dayTotal(epochDay());if(msg!==undefined)$('#md').textContent=msg}
+window.jaapTap=function(){if(tab!=='jaap'||$('.veil'))return;const j=J(),d=epochDay();j.days[d]=j.days[d]||{};const c=(j.days[d][j.m]||0)+1;j.days[d][j.m]=c;prune();persist();
+const done=c%MALA===0;if(j.vib)N.vibrate(done?600:25);drawRing(done?`Mala ${c/MALA} complete`:'');drawWeek()};
+window.jaapUndo=function(){const j=J(),o=j.days[epochDay()];if(!o||!o[j.m])return;o[j.m]--;persist();drawRing('');drawWeek()};
+window.pickMantra=function(k){J().m=k;persist();document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));drawRing('')};
+window.jToggle=function(k){const j=J();j[k]=!j[k];persist();vJaap()};
+function drawWeek(){const e=$('#wk');if(!e)return;const t0=epochDay(),days=[];for(let d=t0-(KEEP-1);d<=t0;d++)days.push(d);const mx=Math.max(1,...days.map(dayTotal));
+e.innerHTML=days.map(d=>{const v=dayTotal(d);return `<div class="${d===t0-(KEEP-1)&&!S.user?'old':''}"><b>${v||''}</b><i style="height:${Math.round(v/mx*70)}%"></i>${d===t0?'Today':dname(d,{weekday:'short'})}</div>`}).join('')}
+function vJaap(){const j=J();prune();persist();head('Naam Jaap');navbar(true);
+show((S.user?'':`<div class="guest"><span>Guest mode. Only your last ${KEEP} days of progress are kept on this phone.</span><button onclick="signIn()">Sign in</button></div>`)+
+`<div class="chips">${MANTRAS.map(m=>`<button data-k="${m[0]}" class="${m[0]===j.m?'on':''}" onclick="pickMantra('${m[0]}')">${esc(S.lang==='en'?m[1]:m[2])}</button>`).join('')}</div>
+<button class="ring" id="ring" aria-label="Count one chant" onclick="jaapTap()"></button>
+<p class="mdone" id="md" aria-live="polite"></p>
+<div class="jstat"><div><b id="jc">0</b><span>This mantra today</span></div><div><b id="jm">0</b><span>Malas</span></div><div><b id="jt">0</b><span>All mantras today</span></div></div>
+<div class="row"><button class="btn alt" onclick="jaapUndo()">Undo 1</button></div>
+<div class="toggles"><button class="${j.vib?'on':''}" onclick="jToggle('vib')">Vibrate ${j.vib?'on':'off'}</button><button class="${j.vol?'on':''}" onclick="jToggle('vol')">Volume key counts ${j.vol?'on':'off'}</button></div>
+<section class="card" style="margin-top:14px"><label class="f">Last ${KEEP} days</label><div class="wk" id="wk"></div>${S.user?'':`<p class="muted" style="margin:8px 0 0">The lightest bar is deleted tomorrow unless you sign in.</p>`}</section>`);
+drawRing('');drawWeek();try{N.jaapMode(true,j.vol)}catch(e){}
+maybeAsk()}
+function maybeAsk(){if(S.user||S.guestAsk===epochDay()||$('.veil'))return;guestSheet()}
+function guestSheet(){const t0=epochDay(),old=t0-(KEEP-1),n=dayTotal(old);S.guestAsk=t0;persist();
+const parts=[];if(S.done[old])parts.push('your reading day');if(n)parts.push(`your ${n} chants`);const pd=Object.values(S.plan).filter(v=>v===old).length;if(pd)parts.push(pd===1?'1 plan day':`${pd} plan days`);
+const lose=parts.length?`<p><b>Tomorrow, ${parts.join(', ').replace(/, ([^,]*)$/,' and $1')} from ${dname(old)} will be deleted.</b></p>`:'';
+const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gs"><h2 id="gs">Your progress will be lost</h2><p>You are using Gita as a guest. This phone keeps only your last ${KEEP} days of reading, streak, plan and chants. Older days are deleted each day.</p>${lose}<p class="muted">Sign in with Google to keep all your progress. Saved verses and notes are always kept.</p><button class="btn" onclick="signIn()">Sign in with Google</button><button class="btn alt" onclick="closeSheet()">Continue as guest</button></div>`;document.body.appendChild(v)}
+window.closeSheet=function(){const v=$('.veil');if(v)v.remove()};
+window.signIn=function(){closeSheet();const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><h2>Google sign-in is coming soon</h2><p>It arrives in the next version. Until then, your last ${KEEP} days stay on this phone.</p><button class="btn" onclick="closeSheet()">OK</button></div>`;document.body.appendChild(v)};
+const _back=window.appBack;window.appBack=function(){if($('.veil')){closeSheet();return}_back()};
+prune();persist();
+if(S.setup){syncRem();go('today')}else vSetup();
+</script>
+<script src="gauth.js"></script></body></html>

@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.pratyaksh.gita.auth'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.pratyaksh.gita'
+        minSdk 23
+        targetSdk 34
+        versionCode 6
+        versionName '0.6-google-login-poc'
+        buildConfigField 'String', 'WEB_CLIENT_ID', "\"${project.findProperty('gitaWebClientId') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    buildTypes { release { minifyEnabled false } }
+    // The original app code (legacy/classes.dex) shows its reminder notification with drawable ID 0x7f020000.
+    // stable-ids.txt pins that ID; build-poc.sh checks it and stops if it ever moves.
+    androidResources { additionalParameters += ['--stable-ids', file('stable-ids.txt').absolutePath] }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}

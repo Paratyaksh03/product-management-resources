@@ -1,0 +1,1 @@
+com.pratyaksh.gita:drawable/aaa_legacy_ic_note = 0x7f020000
