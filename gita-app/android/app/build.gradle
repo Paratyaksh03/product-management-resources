@@ -8,8 +8,8 @@ android {
         applicationId 'com.pratyaksh.gita'
         minSdk 23
         targetSdk 34
-        versionCode 6
-        versionName '0.6-google-login-poc'
+        versionCode 7
+        versionName '0.7-jaap-history'
         buildConfigField 'String', 'WEB_CLIENT_ID', "\"${project.findProperty('gitaWebClientId') ?: ''}\""
     }
     buildFeatures { buildConfig true }

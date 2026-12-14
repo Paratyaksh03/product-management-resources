@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK=${ANDROID_HOME:-/opt/android-sdk}
 BT=$SDK/build-tools/35.0.0
-KS=${GITA_KEYSTORE:-../keystore/gita-poc.jks}
+KS=${GITA_KEYSTORE:-../keystore/gita-release.jks}
 KS_PASS=${GITA_KS_PASS:-gitapoc123}
 OUT=${1:-build/Gita-google-login-poc.apk}
 
